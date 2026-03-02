@@ -1,0 +1,43 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h1>Login</h1>
+      <p class="subtitle">Welcome back to your fitness journey!</p>
+    </div>
+
+    <form (ngSubmit)="onLogin()" #loginForm="ngForm" class="auth-form">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput [(ngModel)]="loginData.email" name="email" type="email" required email>
+        <mat-error *ngIf="loginForm.controls['email']?.hasError('required')">
+          Email is required
+        </mat-error>
+        <mat-error *ngIf="loginForm.controls['email']?.hasError('email')">
+          Please enter a valid email
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <input matInput [(ngModel)]="loginData.password" name="password" type="password" required minlength="6">
+        <mat-error *ngIf="loginForm.controls['password']?.hasError('required')">
+          Password is required
+        </mat-error>
+        <mat-error *ngIf="loginForm.controls['password']?.hasError('minlength')">
+          Password must be at least 6 characters
+        </mat-error>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" type="submit" class="submit-btn" [disabled]="loginForm.invalid">
+        Login
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      <p>Don't have an account yet?</p>
+      <button mat-stroked-button color="primary" (click)="goToRegister()" class="create-btn">
+        Create Account
+      </button>
+    </div>
+  </div>
+</div>

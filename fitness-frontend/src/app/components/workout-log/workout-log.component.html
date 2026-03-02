@@ -1,0 +1,72 @@
+<mat-card class="page-card">
+  <mat-card-header>
+    <mat-card-title>Log Your Workout</mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content>
+    <div class="loading" *ngIf="isLoading">
+      <mat-spinner diameter="40"></mat-spinner>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" *ngIf="!isLoading" #workoutForm="ngForm">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Activity Type</mat-label>
+        <input matInput [(ngModel)]="workout.activityType" name="activityType" required>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Duration (minutes)</mat-label>
+        <input matInput type="number" [(ngModel)]="workout.durationMinutes" name="durationMinutes" required min="1">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Calories Burned (optional)</mat-label>
+        <input matInput type="number" [(ngModel)]="workout.caloriesBurned" name="caloriesBurned" min="0">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Date</mat-label>
+        <input matInput [matDatepicker]="picker" [(ngModel)]="workout.logDate" name="logDate">
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Notes (optional)</mat-label>
+        <textarea matInput [(ngModel)]="workout.notes" name="notes" rows="3"></textarea>
+      </mat-form-field>
+
+      <div class="actions">
+        <button mat-raised-button color="primary" type="submit" [disabled]="isLoading">
+          Log Workout
+        </button>
+        <button mat-button type="button" (click)="resetForm()" [disabled]="isLoading">
+          Reset
+        </button>
+      </div>
+    </form>
+
+    <mat-card class="history-card" *ngIf="workouts.length > 0">
+      <mat-card-header>
+        <mat-card-title>Recent Workouts</mat-card-title>
+      </mat-card-header>
+      <mat-list>
+        <mat-list-item *ngFor="let log of workouts">
+          <mat-icon matListItemIcon>fitness_center</mat-icon>
+          <div matListItemTitle>
+            {{ log.activityType }} • {{ log.durationMinutes }} min
+          </div>
+          <div matListItemLine>
+            <span *ngIf="log.caloriesBurned">Burned: {{ log.caloriesBurned }} kcal</span>
+            <span *ngIf="log.logDate"> • {{ formatDate(log.logDate) }}</span>
+          </div>
+        </mat-list-item>
+      </mat-list>
+    </mat-card>
+
+    <div class="empty-state" *ngIf="!isLoading && workouts.length === 0">
+      <mat-icon>fitness_center</mat-icon>
+      <p>No workouts logged yet.</p>
+    </div>
+  </mat-card-content>
+</mat-card>

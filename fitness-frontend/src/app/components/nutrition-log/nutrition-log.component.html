@@ -1,0 +1,111 @@
+<mat-card class="nutrition-card">
+  <mat-card-header>
+    <mat-card-title>Log Your Nutrition</mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content>
+
+    <!-- Loading spinner -->
+    <div class="loading" *ngIf="isLoading">
+      <mat-spinner diameter="40"></mat-spinner>
+      <p>Please wait...</p>
+    </div>
+
+    <!-- Error message -->
+    <div class="error" *ngIf="errorMessage">
+      <mat-icon>error_outline</mat-icon>
+      <p>{{ errorMessage }}</p>
+    </div>
+
+    <!-- Form (shown when not loading) -->
+    <form (ngSubmit)="onSubmit()" *ngIf="!isLoading" #nutritionForm="ngForm">
+
+      <mat-form-field appearance="outline">
+        <mat-label>Meal Type</mat-label>
+        <input matInput [(ngModel)]="nutrition.mealType" name="mealType" required>
+        <mat-error *ngIf="nutritionForm.controls['mealType']?.hasError('required')">
+          Meal type is required
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Calories</mat-label>
+        <input matInput type="number" [(ngModel)]="nutrition.calories" name="calories" required min="1">
+        <mat-error *ngIf="nutritionForm.controls['calories']?.hasError('required')">
+          Calories are required
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Protein (grams, optional)</mat-label>
+        <input matInput type="number" [(ngModel)]="nutrition.proteinGrams" name="proteinGrams" min="0">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Fat (grams, optional)</mat-label>
+        <input matInput type="number" [(ngModel)]="nutrition.fatGrams" name="fatGrams" min="0">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Carbs (grams, optional)</mat-label>
+        <input matInput type="number" [(ngModel)]="nutrition.carbsGrams" name="carbsGrams" min="0">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Date</mat-label>
+        <input matInput [matDatepicker]="picker" [(ngModel)]="nutrition.logDate" name="logDate">
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Notes (optional)</mat-label>
+        <textarea matInput [(ngModel)]="nutrition.notes" name="notes" rows="3"></textarea>
+      </mat-form-field>
+
+      <div class="actions">
+        <button mat-raised-button color="primary" type="submit" [disabled]="isLoading">
+          Log Nutrition
+        </button>
+        <button mat-button type="button" (click)="resetForm()" [disabled]="isLoading">
+          Reset
+        </button>
+      </div>
+
+    </form>
+
+  </mat-card-content>
+</mat-card>
+
+<!-- Logged Nutrition List -->
+<mat-card class="history-card" *ngIf="nutritionLogs.length > 0">
+  <mat-card-header>
+    <mat-card-title>Your Recent Nutrition Logs</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <mat-list>
+      <mat-list-item *ngFor="let log of nutritionLogs">
+        <mat-icon matListItemIcon>restaurant</mat-icon>
+        <div matListItemTitle>
+          {{ log.mealType }} • {{ log.calories }} kcal
+        </div>
+        <div matListItemLine>
+          <span *ngIf="log.proteinGrams">Protein: {{ log.proteinGrams }}g</span>
+          <span *ngIf="log.fatGrams"> • Fat: {{ log.fatGrams }}g</span>
+          <span *ngIf="log.carbsGrams"> • Carbs: {{ log.carbsGrams }}g</span>
+          <span *ngIf="log.logDate"> • {{ formatDate(log.logDate) }}</span>
+        </div>
+        <div matListItemLine *ngIf="log.notes">
+          {{ log.notes }}
+        </div>
+      </mat-list-item>
+    </mat-list>
+  </mat-card-content>
+</mat-card>
+
+<!-- Empty state -->
+<div class="empty-state" *ngIf="!isLoading && nutritionLogs.length === 0">
+  <mat-icon>restaurant</mat-icon>
+  <p>No nutrition logged yet.</p>
+  <p>Start logging your nutrition above!</p>
+</div>

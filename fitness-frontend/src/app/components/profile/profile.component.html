@@ -1,0 +1,64 @@
+<mat-card class="profile-form-card">
+  <mat-card-header>
+    <mat-card-title>My Profile</mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content>
+    <form (ngSubmit)="updateProfile()" #profileForm="ngForm">
+      <div class="form-grid">
+        <!-- Age -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Age*</mat-label>
+          <input matInput type="number" [(ngModel)]="updateData.age" name="age" required min="10" max="100">
+          <mat-error *ngIf="profileForm.controls['age']?.hasError('required')">Age is required</mat-error>
+        </mat-form-field>
+
+        <!-- Gender -->
+        <mat-form-field appearance="outline" class="full-width">
+  <mat-label>Gender*</mat-label>
+  <mat-select [(ngModel)]="updateData.gender" name="gender" required>   <!-- ← name is required! -->
+    <mat-option value="MALE">Male</mat-option>
+    <mat-option value="FEMALE">Female</mat-option>
+    <mat-option value="OTHER">Other</mat-option>
+  </mat-select>
+  <mat-error *ngIf="!updateData.gender">Gender is required</mat-error>
+</mat-form-field>
+
+        <!-- Height -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Height (cm)*</mat-label>
+          <input matInput type="number" [(ngModel)]="updateData.heightCm" name="heightCm" required min="100" max="250">
+        </mat-form-field>
+
+        <!-- Weight -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Weight (kg)*</mat-label>
+          <input matInput type="number" [(ngModel)]="updateData.weightKg" name="weightKg" required min="30" max="200">
+        </mat-form-field>
+
+        <!-- Fitness Goal -->
+        <mat-form-field appearance="outline" class="full-width">
+  <mat-label>Fitness Goal*</mat-label>
+  <mat-select [(ngModel)]="updateData.fitnessGoal" name="fitnessGoal" required>   <!-- ← name is required! -->
+    <mat-option value="WEIGHT_LOSS">Weight Loss</mat-option>
+    <mat-option value="MUSCLE_GAIN">Muscle Gain</mat-option>
+    <mat-option value="MAINTENANCE">Maintenance</mat-option>
+  </mat-select>
+  <mat-error *ngIf="!updateData.fitnessGoal">Fitness goal is required</mat-error>
+</mat-form-field>
+
+        <!-- Preferences -->
+        <mat-form-field appearance="outline" class="full-width" style="grid-column: span 2;">
+          <mat-label>Preferences</mat-label>
+          <textarea matInput [(ngModel)]="updateData.preferences" name="preferences" rows="3"></textarea>
+        </mat-form-field>
+      </div>
+
+      <div class="form-actions">
+        <button mat-raised-button color="primary" type="submit" [disabled]="isLoading || profileForm.invalid">
+          Update Profile
+        </button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>

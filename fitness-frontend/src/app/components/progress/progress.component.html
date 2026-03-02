@@ -1,0 +1,41 @@
+<mat-card class="page-card">
+  <mat-card-header>
+    <mat-card-title>Progress</mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content>
+    <div class="period-selector">
+      <button mat-button [color]="period === 'week' ? 'primary' : ''" (click)="changePeriod('week')">Week</button>
+      <button mat-button [color]="period === 'month' ? 'primary' : ''" (click)="changePeriod('month')">Month</button>
+    </div>
+
+    <div *ngIf="isLoading" class="loading">
+      <mat-spinner></mat-spinner>
+    </div>
+
+    <div *ngIf="summary && !isLoading" class="summary">
+      <h3>Summary ({{ period === 'week' ? 'Week' : 'Month' }})</h3>
+      <mat-list>
+        <mat-list-item>Avg Burned: {{ summary.avgCaloriesBurned | number:'1.0-0' }} kcal/day</mat-list-item>
+        <mat-list-item>Avg Consumed: {{ summary.avgCaloriesConsumed | number:'1.0-0' }} kcal/day</mat-list-item>
+        <mat-list-item>Deficit/Surplus: {{ summary.avgDeficitSurplus | number:'1.0-0' }} kcal/day</mat-list-item>
+        <mat-list-item>Weight Change: {{ summary.weightChange | number:'1.1-1' }} kg</mat-list-item>
+        <mat-list-item>BMI: {{ summary.currentBmi | number:'1.1-1' }}</mat-list-item>
+      </mat-list>
+    </div>
+
+    <div *ngIf="chartData.length > 0 && !isLoading" class="chart-section">
+      <h3>Weight Trend</h3>
+      <ul>
+        <li *ngFor="let point of chartData">
+          {{ point.date }}: {{ point.value }} kg
+        </li>
+      </ul>
+    </div>
+
+    <div *ngIf="!summary && !isLoading" class="empty">
+      <mat-icon>timeline</mat-icon>
+      <p>No progress data yet.</p>
+    </div>
+  </mat-card-content>
+</mat-card>

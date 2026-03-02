@@ -1,0 +1,65 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h1>Register</h1>
+      <p class="subtitle">Start your fitness journey today</p>
+    </div>
+
+    <form (ngSubmit)="onRegister()" class="auth-form">
+      <div class="form-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput [(ngModel)]="registerData.email" name="email" required>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input matInput [(ngModel)]="registerData.password" name="password" type="password" required>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Age</mat-label>
+          <input matInput [(ngModel)]="registerData.age" name="age" type="number" required>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Gender</mat-label>
+          <mat-select [(ngModel)]="registerData.gender" name="gender" required>
+            <mat-option value="MALE">Male</mat-option>
+            <mat-option value="FEMALE">Female</mat-option>
+            <mat-option value="OTHER">Other</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Height (cm)</mat-label>
+          <input matInput [(ngModel)]="registerData.heightCm" name="heightCm" type="number" required>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Weight (kg)</mat-label>
+          <input matInput [(ngModel)]="registerData.weightKg" name="weightKg" type="number" required>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Fitness Goal</mat-label>
+          <mat-select [(ngModel)]="registerData.fitnessGoal" name="fitnessGoal" required>
+            <mat-option value="WEIGHT_LOSS">Weight Loss</mat-option>
+            <mat-option value="MUSCLE_GAIN">Muscle Gain</mat-option>
+            <mat-option value="MAINTENANCE">Maintenance</mat-option>
+            <mat-option value="ENDURANCE">Endurance</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Preferences (comma separated)</mat-label>
+          <textarea matInput [(ngModel)]="registerData.preferences" name="preferences" rows="3"></textarea>
+        </mat-form-field>
+      </div>
+
+      <button mat-raised-button color="primary" type="submit" class="submit-btn">
+        Register
+      </button>
+    </form>
+  </div>
+</div>

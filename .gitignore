@@ -1,0 +1,19 @@
+# Frontend
+node_modules/
+.angular/
+dist/
+build/
+
+# Backend (Spring Boot)
+target/
+
+# Python (if used anywhere)
+venv/
+__pycache__/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store

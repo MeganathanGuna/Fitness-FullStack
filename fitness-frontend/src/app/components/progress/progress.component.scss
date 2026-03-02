@@ -1,0 +1,44 @@
+.progress-card {
+  max-width: 800px;
+  margin: 32px auto;
+}
+
+.period-selector {
+  margin-bottom: 24px;
+  text-align: center;
+
+  button {
+    margin: 0 8px;
+  }
+}
+
+.summary {
+  background: #f5f5f5;
+  padding: 20px;
+  border-radius: 8px;
+  margin: 24px 0;
+
+  mat-list-item {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+}
+
+.chart-section {
+  background: #f8f9fa;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.empty {
+  text-align: center;
+  padding: 60px 0;
+  color: #757575;
+
+  mat-icon {
+    font-size: 64px;
+    height: 64px;
+    width: 64px;
+    margin-bottom: 16px;
+  }
+}

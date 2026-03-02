@@ -1,0 +1,44 @@
+<div class="app-container">
+  <!-- Dark Header -->
+  <header class="app-header">
+    <h1>Personalized Fitness App</h1>
+    <button mat-raised-button color="warn" class="logout-btn" (click)="logout()">
+      Logout
+    </button>
+  </header>
+
+  <div class="main-content">
+    <!-- Left Sidebar - Only Buttons -->
+    <aside class="sidebar">
+      <nav>
+        <a routerLink="/dashboard/profile" routerLinkActive="active" class="nav-link">
+          Profile
+        </a>
+        <a routerLink="/dashboard/log-workout" routerLinkActive="active" class="nav-link">
+          Log Workout
+        </a>
+        <a routerLink="/dashboard/log-nutrition" routerLinkActive="active" class="nav-link">
+          Log Nutrition
+        </a>
+        <a routerLink="/dashboard/recommendations" routerLinkActive="active" class="nav-link">
+          Recommendations
+        </a>
+        <a routerLink="/dashboard/progress" routerLinkActive="active" class="nav-link">
+          Progress
+        </a>
+      </nav>
+
+      <!-- Logout at bottom -->
+      <div class="sidebar-footer">
+        <button mat-stroked-button class="logout-bottom" (click)="logout()">
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Right Content Area -->
+    <main class="content-area">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

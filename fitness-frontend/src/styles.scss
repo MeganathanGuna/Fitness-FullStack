@@ -1,0 +1,14 @@
+/* styles.scss - top of file */
+@import '@angular/material/prebuilt-themes/deeppurple-amber.css';
+
+/* your other global styles below */
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+.page-card {
+  max-width: 900px;
+  margin: 0 auto;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}

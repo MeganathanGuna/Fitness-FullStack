@@ -1,0 +1,61 @@
+.nutrition-card,
+.history-card {
+  max-width: 600px;
+  margin: 24px auto;
+  padding: 16px;
+
+  mat-card-title {
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+  }
+
+  mat-form-field {
+    width: 100%;
+    margin-bottom: 16px;
+  }
+
+  .actions {
+    display: flex;
+    gap: 16px;
+    margin-top: 24px;
+    justify-content: flex-end;
+  }
+
+  .loading,
+  .error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 0;
+    color: #757575;
+  }
+
+  .error {
+    color: #d32f2f;
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px 16px;
+  color: #757575;
+
+  mat-icon {
+    font-size: 64px;
+    height: 64px;
+    width: 64px;
+    margin-bottom: 16px;
+  }
+
+  p {
+    margin: 8px 0;
+  }
+}
+
+mat-list-item {
+  border-bottom: 1px solid #e0e0e0;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}

@@ -1,0 +1,61 @@
+.profile-form-card {
+  max-width: 900px;
+  margin: 0 auto;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+mat-card-header {
+  background: #f8f9fa;
+  padding: 20px 32px;
+  border-bottom: 1px solid #e0e0e0;
+
+  mat-card-title {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: #0d1b2a;
+  }
+}
+
+mat-card-content {
+  padding: 32px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 32px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.form-actions {
+  margin-top: 40px;
+  text-align: right;
+
+  button {
+    padding: 0 48px;
+    font-size: 1.05rem;
+    height: 48px;
+    border-radius: 8px;
+  }
+}
+
+.loading {
+  text-align: center;
+  padding: 60px 0;
+  color: #757575;
+}
+
+mat-select {
+  color: #0d1b2a;
+  font-weight: 500;
+}
+
+mat-form-field {
+  margin-bottom: 0 !important; // less spacing between fields
+}
